@@ -1,0 +1,43 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "hosting": {
+    "site": "pemanggilsiswa",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/dist-offline/**",
+      "**/android-app/**",
+      "*.exe",
+      "*.apk",
+      "*.dll",
+      "*.bin",
+      "*.so",
+      "*.cmd",
+      "*.sh",
+      "*.bat",
+      "package.json",
+      "package-lock.json",
+      "main.js",
+      "main-offline.js",
+      "electron-builder-offline.json",
+      "generate_mp3.js",
+      "download_tts.js",
+      "app-offline.js",
+      "index-offline.html",
+      "refactor*.js",
+      "fix_*.js",
+      "nul"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

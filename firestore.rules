@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isString(v) { return v is string; }
+    function isNumber(v) { return v is number; }
+    function maxLen(v, max) { return isString(v) && v.size() <= max; }
+
+    // --- callQueue ---
+    match /callQueue/{docId} {
+      allow read: if true;
+
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'queueId', 'studentId', 'studentName', 'className',
+          'status', 'currentRepetition', 'addedAt', 'createdAt'
+        ])
+        && maxLen(request.resource.data.studentName, 80)
+        && maxLen(request.resource.data.className, 10)
+        && request.resource.data.status in ['waiting', 'calling', 'delay', 'completed']
+        && isNumber(request.resource.data.currentRepetition)
+        && isNumber(request.resource.data.createdAt)
+        && request.resource.data.keys().size() <= 12;
+
+      allow update: if
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'currentRepetition'])
+        && request.resource.data.status in ['waiting', 'calling', 'delay', 'completed']
+        && isNumber(request.resource.data.currentRepetition);
+
+      allow delete: if true;
+    }
+
+    // --- students ---
+    match /students/{docId} {
+      allow read: if true;
+
+      allow create: if
+        request.resource.data.keys().hasAll(['id', 'name', 'class'])
+        && maxLen(request.resource.data.name, 80)
+        && maxLen(request.resource.data.class, 10)
+        && request.resource.data.keys().size() <= 10;
+
+      allow update: if
+        request.resource.data.keys().hasAll(['id', 'name', 'class'])
+        && maxLen(request.resource.data.name, 80)
+        && maxLen(request.resource.data.class, 10)
+        && request.resource.data.keys().size() <= 10;
+
+      allow delete: if true;
+    }
+
+    // --- callHistory ---
+    match /callHistory/{docId} {
+      allow read: if true;
+
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'studentId', 'studentName', 'className',
+          'dateString', 'timeString', 'timestamp'
+        ])
+        && maxLen(request.resource.data.studentName, 80)
+        && maxLen(request.resource.data.className, 10)
+        && isNumber(request.resource.data.timestamp)
+        && request.resource.data.keys().size() <= 10;
+
+      allow update: if false;
+      allow delete: if true;
+    }
+
+    // Block collection lain — hanya 3 collection di atas yang boleh write
+    match /{document=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

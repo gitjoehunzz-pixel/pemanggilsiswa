@@ -1,0 +1,60 @@
+{
+  "name": "pemanggil-siswa-sdpi",
+  "version": "1.0.0",
+  "description": "Sistem Panggilan Penjemputan Siswa SD Priangan Istiqamah - Portable App",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:offline": "electron main-offline.js",
+    "build:online": "electron-builder --win nsis",
+    "build:offline": "electron-builder --win nsis --config electron-builder-offline.json",
+    "build:all": "npm run build:online && npm run build:offline"
+  },
+  "keywords": [
+    "pemanggil-siswa",
+    "sdpi",
+    "queue",
+    "school"
+  ],
+  "author": "SD Priangan Istiqamah",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.sdpi.pemanggilsiswa",
+    "productName": "Pemanggil Siswa SD Priangan Istiqamah",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "style.css",
+      "app.js",
+      "main.js",
+      "data.json",
+      "logo SD Priangan Istiqamah.png",
+      "audio/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "google-tts-api": "^2.0.2",
+    "node-telegram-bot-api": "^1.2.0",
+    "qrcode-terminal": "^0.12.0",
+    "socket.io": "^4.8.3",
+    "whatsapp-web.js": "^1.34.7"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "appId": "com.sdpi.pemanggilsiswa.offline",
+  "productName": "Pemanggil Siswa SD Priangan Istiqamah (Offline)",
+  "directories": { "output": "dist-offline" },
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "main.js",
+    "data.json",
+    "logo SD Priangan Istiqamah.png",
+    "fontawesome-all.min.css",
+    "webfonts/**/*",
+    "audio/**/*"
+  ],
+  "extraMetadata": {
+    "main": "main.js"
+  },
+  "win": { "target": "nsis" },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "artifactName": "PemanggilSiswa-Offline-Setup.exe",
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true
+  }
+}

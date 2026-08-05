@@ -1,0 +1,20 @@
+{
+  "name": "pemanggil-siswa-sdpi-android",
+  "version": "1.0.0",
+  "description": "Sistem Panggilan Penjemputan Siswa SD Priangan Istiqamah - Android App",
+  "main": "index.js",
+  "scripts": {
+    "cap:init": "cap init 'Pemanggil Siswa SD Priangan Istiqamah' 'com.sdpi.pemanggilsiswa' --web-dir=www",
+    "cap:add:android": "cap add android",
+    "cap:sync": "cap sync android",
+    "cap:copy": "cap copy android",
+    "cap:open": "cap open android",
+    "cap:build": "cap sync android && cd android && ./gradlew assembleDebug",
+    "cap:build:release": "cap sync android && cd android && ./gradlew assembleRelease"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}
