@@ -586,7 +586,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 fetchFirebaseQueue();
                 fetchHistoryOnLoad();
-                listenToFirebaseStudents(); // Sync students list across devices automatically
+                // listenToFirebaseStudents(); // DISABLED to save 95% Firebase quota (Spark Plan). Students loaded from local data.json
             } else {
                 console.warn("Firebase SDK not found, falling back to Local Offline Mode");
                 setFirebaseOfflineUI();
